@@ -1,0 +1,14 @@
+node_modules
+.angular
+dist
+build
+.git
+.gitignore
+.env
+.vscode
+.idea
+README.md
+docs
+rapport
+presentation
+npm-debug.log
