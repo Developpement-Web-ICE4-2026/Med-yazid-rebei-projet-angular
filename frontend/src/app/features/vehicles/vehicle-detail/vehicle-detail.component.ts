@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { Trip } from '../../../core/models/trip.model';
 import { Vehicle } from '../../../core/models/vehicle.model';
+import { AuthService } from '../../../core/services/auth.service';
 import { VehicleService } from '../../../core/services/vehicle.service';
 import { FuelBadgeComponent } from '../../../shared/components/fuel-badge/fuel-badge.component';
 import { Co2FormatPipe } from '../../../shared/pipes/co2-format.pipe';
@@ -18,6 +19,7 @@ import { Co2FormatPipe } from '../../../shared/pipes/co2-format.pipe';
 export class VehicleDetailComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly vehicleService = inject(VehicleService);
+  readonly authService = inject(AuthService);
 
   readonly vehicle = signal<Vehicle | null>(null);
   readonly trips = signal<Trip[]>([]);

@@ -12,7 +12,7 @@
     </div>
     <div class="header-actions">
       <a routerLink="/vehicles" class="btn btn-secondary">Retour à la flotte</a>
-      @if (vehicle()) {
+      @if (vehicle() && authService.isManager()) {
         <a [routerLink]="['/vehicles', vehicle()!.id, 'edit']" class="btn btn-primary">
           Modifier
         </a>

@@ -8,7 +8,9 @@
         {{ tripService.totalCarbonKg() | co2Format }}
       </p>
     </div>
-    <a routerLink="/trips/new" class="btn btn-primary">+ Nouveau trajet</a>
+    @if (authService.isAuthenticated()) {
+      <a routerLink="/trips/new" class="btn btn-primary">+ Nouveau trajet</a>
+    }
   </div>
 
   <div class="card search-bar">
@@ -72,19 +74,23 @@
                 </td>
                 <td>
                   <div class="row-actions">
-                    <a
-                      [routerLink]="['/trips', trip.id, 'edit']"
-                      class="btn btn-secondary btn-sm"
-                    >
-                      Modifier
-                    </a>
-                    <button
-                      type="button"
-                      class="btn btn-danger btn-sm"
-                      (click)="onDelete(trip.id)"
-                    >
-                      Supprimer
-                    </button>
+                    @if (authService.isAuthenticated()) {
+                      <a
+                        [routerLink]="['/trips', trip.id, 'edit']"
+                        class="btn btn-secondary btn-sm"
+                      >
+                        Modifier
+                      </a>
+                    }
+                    @if (authService.isManager()) {
+                      <button
+                        type="button"
+                        class="btn btn-danger btn-sm"
+                        (click)="onDelete(trip.id)"
+                      >
+                        Supprimer
+                      </button>
+                    }
                   </div>
                 </td>
               </tr>

@@ -1,0 +1,86 @@
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 460px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.form-field input {
+  padding: 10px 12px;
+  border: 1px solid var(--eco-border);
+  border-radius: 8px;
+  font-size: 0.94rem;
+}
+
+.field-error {
+  color: var(--eco-danger);
+  font-size: 0.8rem;
+}
+
+.alert-error {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.demo-box {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--eco-border);
+}
+
+.demo-title {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  color: var(--eco-muted);
+  font-weight: 600;
+}
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.82rem;
+}
+
+.back-link {
+  margin-top: 18px;
+  font-size: 0.88rem;
+  color: var(--eco-primary);
+  font-weight: 600;
+}

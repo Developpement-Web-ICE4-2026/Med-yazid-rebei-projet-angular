@@ -1,15 +1,72 @@
-<section class="page-container">
-  <div class="page-header">
-    <div>
-      <h1 class="page-title">Connexion EcoTrack</h1>
-      <p class="page-subtitle">
-        Accédez aux fonctionnalités Gestionnaire de flotte ou Conducteur.
-      </p>
-    </div>
-    <a routerLink="/dashboard" class="btn btn-secondary">Retour au tableau de bord</a>
-  </div>
+<section class="page-container login-wrapper">
+  <div class="card login-card">
+    <h1 class="page-title">Connexion EcoTrack</h1>
+    <p class="page-subtitle">
+      Connectez-vous pour gérer la flotte ou enregistrer des trajets.
+    </p>
 
-  <div class="card">
-    <p>Le formulaire d’authentification JWT et les boutons de démonstration seront intégrés ici.</p>
+    @if (errorMessage()) {
+      <div class="alert-error">{{ errorMessage() }}</div>
+    }
+
+    <form class="login-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-field">
+        <label for="email">Email professionnel *</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="manager@ecotrack.com"
+        />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <span class="field-error">Adresse email valide requise.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="password">Mot de passe *</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+        />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <span class="field-error">Mot de passe requis (6 caractères minimum).</span>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary submit-btn" [disabled]="submitting()">
+        @if (submitting()) {
+          Connexion en cours...
+        } @else {
+          Se connecter
+        }
+      </button>
+    </form>
+
+    <div class="demo-box">
+      <p class="demo-title">Comptes de démonstration rapide :</p>
+      <div class="demo-actions">
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          (click)="fillDemoCredentials('MANAGER')"
+        >
+          Remplir Gestionnaire (MANAGER)
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          (click)="fillDemoCredentials('DRIVER')"
+        >
+          Remplir Conducteur (DRIVER)
+        </button>
+      </div>
+    </div>
+
+    <div class="back-link">
+      <a routerLink="/dashboard">← Retour au tableau de bord</a>
+    </div>
   </div>
 </section>

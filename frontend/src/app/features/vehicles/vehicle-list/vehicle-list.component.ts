@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FuelType, VehicleStatus } from '../../../core/models/vehicle.model';
+import { AuthService } from '../../../core/services/auth.service';
 import { VehicleService } from '../../../core/services/vehicle.service';
 import { VehicleCardComponent } from '../../../shared/components/vehicle-card/vehicle-card.component';
 
@@ -13,6 +14,7 @@ import { VehicleCardComponent } from '../../../shared/components/vehicle-card/ve
 })
 export class VehicleListComponent implements OnInit {
   readonly vehicleService = inject(VehicleService);
+  readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
   readonly actionError = signal<string | null>(null);

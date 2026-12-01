@@ -1,4 +1,24 @@
-<app-navbar></app-navbar>
+<app-navbar
+  [currentUserName]="authService.currentUser()?.name ?? null"
+  [currentUserRole]="authService.currentUser()?.role ?? null"
+  (logoutClicked)="onLogout()"
+></app-navbar>
+
+@if (notificationService.notification(); as notif) {
+  <div class="toast-container">
+    <div [class]="'toast toast-' + notif.type" role="alert">
+      <span>{{ notif.message }}</span>
+      <button
+        type="button"
+        class="toast-close"
+        aria-label="Fermer"
+        (click)="notificationService.clear()"
+      >
+        ×
+      </button>
+    </div>
+  </div>
+}
 
 <main class="app-main">
   <router-outlet></router-outlet>

@@ -8,7 +8,9 @@
         {{ vehicleService.electricCount() }} électrique(s)
       </p>
     </div>
-    <a routerLink="/vehicles/new" class="btn btn-primary">+ Ajouter un véhicule</a>
+    @if (authService.isManager()) {
+      <a routerLink="/vehicles/new" class="btn btn-primary">+ Ajouter un véhicule</a>
+    }
   </div>
 
   <div class="card filters-bar">
@@ -65,7 +67,7 @@
         @for (vehicle of vehicleService.filteredVehicles(); track vehicle.id) {
           <app-vehicle-card
             [vehicle]="vehicle"
-            [canManage]="true"
+            [canManage]="authService.isManager()"
             (viewDetails)="onViewDetails($event)"
             (edit)="onEdit($event)"
             (remove)="onRemove($event)"
