@@ -1,0 +1,30 @@
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-eco {
+  border-left: 4px solid var(--eco-accent);
+}
+
+.stat-warning {
+  border-left: 4px solid var(--eco-warning);
+}
+
+.stat-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--eco-muted);
+}
+
+.stat-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--eco-text);
+}
+
+.stat-hint {
+  font-size: 0.82rem;
+  color: var(--eco-muted);
+}

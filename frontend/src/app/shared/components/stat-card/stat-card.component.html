@@ -1,0 +1,7 @@
+<article [class]="cardClass">
+  <span class="stat-label">{{ label }}</span>
+  <strong class="stat-value">{{ value }}</strong>
+  @if (hint) {
+    <span class="stat-hint">{{ hint }}</span>
+  }
+</article>

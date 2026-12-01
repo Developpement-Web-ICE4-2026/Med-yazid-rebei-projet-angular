@@ -3,13 +3,95 @@
     <div>
       <h1 class="page-title">Historique des trajets CO₂</h1>
       <p class="page-subtitle">
-        Suivi des déplacements et des émissions calculées selon les facteurs ADEME.
+        {{ tripService.filteredTrips().length }} trajet(s) ·
+        {{ tripService.totalDistanceKm() | number: '1.0-1' }} km ·
+        {{ tripService.totalCarbonKg() | co2Format }}
       </p>
     </div>
     <a routerLink="/trips/new" class="btn btn-primary">+ Nouveau trajet</a>
   </div>
 
-  <div class="card">
-    <p>Le tableau des trajets et le formatage Co2FormatPipe seront intégrés ici.</p>
+  <div class="card search-bar">
+    <label for="tripSearch">Rechercher (conducteur, ville, motif)</label>
+    <input
+      id="tripSearch"
+      type="text"
+      placeholder="Ex: Tunis, Yazid, livraison..."
+      [value]="tripService.searchFilter()"
+      (input)="onSearchChange($event)"
+    />
   </div>
+
+  @if (tripService.error() || actionError()) {
+    <div class="alert-error">{{ actionError() || tripService.error() }}</div>
+  }
+
+  @if (tripService.loading()) {
+    <div class="card empty-state">Chargement des trajets en cours...</div>
+  } @else if (tripService.filteredTrips().length === 0) {
+    <div class="card empty-state">Aucun trajet enregistré pour le moment.</div>
+  } @else {
+    <div class="card table-card">
+      <div class="table-wrapper">
+        <table class="trips-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Véhicule</th>
+              <th>Conducteur</th>
+              <th>Itinéraire</th>
+              <th>Distance</th>
+              <th>Empreinte CO₂</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (trip of tripService.filteredTrips(); track trip.id) {
+              <tr>
+                <td>{{ trip.tripDate | date: 'dd/MM/yyyy' }}</td>
+                <td>
+                  @if (trip.vehicle) {
+                    <div class="vehicle-cell">
+                      <strong>{{ trip.vehicle.brand }} {{ trip.vehicle.model }}</strong>
+                      <app-fuel-badge [fuelType]="trip.vehicle.fuelType"></app-fuel-badge>
+                    </div>
+                  } @else {
+                    <span>Véhicule #{{ trip.vehicleId }}</span>
+                  }
+                </td>
+                <td>{{ trip.driverName }}</td>
+                <td>
+                  <div>{{ trip.departureLocation }} → {{ trip.destinationLocation }}</div>
+                  <small class="purpose-text">{{ trip.purpose }}</small>
+                </td>
+                <td>{{ trip.distanceKm | number: '1.0-1' }} km</td>
+                <td>
+                  <span [class]="getSeverityClass(trip.carbonEmissionKg)">
+                    {{ trip.carbonEmissionKg | co2Format }}
+                  </span>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <a
+                      [routerLink]="['/trips', trip.id, 'edit']"
+                      class="btn btn-secondary btn-sm"
+                    >
+                      Modifier
+                    </a>
+                    <button
+                      type="button"
+                      class="btn btn-danger btn-sm"
+                      (click)="onDelete(trip.id)"
+                    >
+                      Supprimer
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
 </section>
