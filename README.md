@@ -1,7 +1,7 @@
 # 🌱 EcoTrack – Gestion d'Empreinte Carbone et Suivi de Flotte
 
 > **Projet individuel – Module Développement Angular**  
-> **Étudiant :** REBEI Yazid  
+> **Étudiant :** REBEI Mohamed Yazid  
 > **Organisation GitHub :** [Angluar-ICE4](https://github.com/Angluar-ICE4)  
 > **Dépôt :** `rebei-yazid-ecotrack`
 
