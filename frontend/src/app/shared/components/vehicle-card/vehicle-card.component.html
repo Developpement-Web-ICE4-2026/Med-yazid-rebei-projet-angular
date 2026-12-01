@@ -1,0 +1,29 @@
+<article class="card vehicle-card">
+  <div class="vehicle-card-header">
+    <div>
+      <h2 class="vehicle-name">{{ vehicle.brand }} {{ vehicle.model }}</h2>
+      <p class="vehicle-plate">{{ vehicle.registrationNumber }}</p>
+    </div>
+    <app-fuel-badge [fuelType]="vehicle.fuelType"></app-fuel-badge>
+  </div>
+
+  <div class="vehicle-meta">
+    <span class="meta-item">Année : <strong>{{ vehicle.manufacturingYear }}</strong></span>
+    <span [class]="statusClass">{{ statusLabel }}</span>
+  </div>
+
+  <div class="vehicle-actions">
+    <button type="button" class="btn btn-secondary btn-sm" (click)="onViewDetails()">
+      Voir trajets
+    </button>
+
+    @if (canManage) {
+      <button type="button" class="btn btn-secondary btn-sm" (click)="onEdit()">
+        Modifier
+      </button>
+      <button type="button" class="btn btn-danger btn-sm" (click)="onRemove()">
+        Supprimer
+      </button>
+    }
+  </div>
+</article>

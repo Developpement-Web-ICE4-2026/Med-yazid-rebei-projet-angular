@@ -1,13 +1,82 @@
 <section class="page-container">
   <div class="page-header">
     <div>
-      <h1 class="page-title">Détails du véhicule #{{ vehicleId() }}</h1>
+      <h1 class="page-title">
+        @if (vehicle()) {
+          {{ vehicle()!.brand }} {{ vehicle()!.model }}
+        } @else {
+          Détails du véhicule
+        }
+      </h1>
       <p class="page-subtitle">Fiche technique et historique des trajets associés.</p>
     </div>
-    <a routerLink="/vehicles" class="btn btn-secondary">Retour à la flotte</a>
+    <div class="header-actions">
+      <a routerLink="/vehicles" class="btn btn-secondary">Retour à la flotte</a>
+      @if (vehicle()) {
+        <a [routerLink]="['/vehicles', vehicle()!.id, 'edit']" class="btn btn-primary">
+          Modifier
+        </a>
+      }
+    </div>
   </div>
 
-  <div class="card">
-    <p>Chargement des données du véhicule #{{ vehicleId() }} via VehicleService.</p>
-  </div>
+  @if (loading()) {
+    <div class="card">Chargement des données...</div>
+  } @else if (error()) {
+    <div class="card error-box">{{ error() }}</div>
+  } @else if (vehicle()) {
+    <div class="card detail-summary">
+      <div class="detail-item">
+        <span class="detail-label">Immatriculation</span>
+        <strong>{{ vehicle()!.registrationNumber }}</strong>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Motorisation</span>
+        <app-fuel-badge [fuelType]="vehicle()!.fuelType"></app-fuel-badge>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Année</span>
+        <strong>{{ vehicle()!.manufacturingYear }}</strong>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Statut</span>
+        <strong>{{ vehicle()!.status }}</strong>
+      </div>
+    </div>
+
+    <div class="card trips-section">
+      <h2>Historique des trajets ({{ trips().length }})</h2>
+
+      @if (trips().length === 0) {
+        <p class="empty-trips">Aucun trajet enregistré pour ce véhicule.</p>
+      } @else {
+        <div class="table-wrapper">
+          <table class="trips-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Conducteur</th>
+                <th>Itinéraire</th>
+                <th>Distance</th>
+                <th>Émission CO₂</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (trip of trips(); track trip.id) {
+                <tr>
+                  <td>{{ trip.tripDate | date: 'dd/MM/yyyy' }}</td>
+                  <td>{{ trip.driverName }}</td>
+                  <td>{{ trip.departureLocation }} → {{ trip.destinationLocation }}</td>
+                  <td>{{ trip.distanceKm | number: '1.0-1' }} km</td>
+                  <td>
+                    <strong>{{ trip.carbonEmissionKg | number: '1.2-2' }} kg CO₂ eq</strong>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  }
 </section>

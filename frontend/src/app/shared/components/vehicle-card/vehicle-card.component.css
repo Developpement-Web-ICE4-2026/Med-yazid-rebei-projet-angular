@@ -1,0 +1,71 @@
+.vehicle-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vehicle-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.vehicle-name {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--eco-text);
+}
+
+.vehicle-plate {
+  margin: 4px 0 0;
+  font-family: monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--eco-primary);
+}
+
+.vehicle-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--eco-muted);
+}
+
+.status-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.status-available {
+  background-color: #ecfdf5;
+  color: #047857;
+}
+
+.status-in_use {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+.status-maintenance {
+  background-color: #fff7ed;
+  color: #c2410c;
+}
+
+.vehicle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--eco-border);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.84rem;
+}
