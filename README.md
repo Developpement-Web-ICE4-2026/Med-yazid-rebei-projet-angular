@@ -1,9 +1,6 @@
 # 🌱 EcoTrack – Gestion d'Empreinte Carbone et Suivi de Flotte
 
 > **Projet individuel – Module Développement Angular**  
-> **Étudiant :** REBEI Mohamed Yazid  
-> **Organisation GitHub :** [Angluar-ICE4](https://github.com/Angluar-ICE4)  
-> **Dépôt :** `rebei-yazid-ecotrack`
 
 ---
 
@@ -11,8 +8,8 @@
 
 **EcoTrack** est une application web d'entreprise dédiée à la Responsabilité Sociétale des Entreprises (RSE) et à la mobilité durable. Elle permet aux gestionnaires de flotte et aux conducteurs de :
 - Gérer l'inventaire des véhicules de l'entreprise (électriques, hybrides, essence, diesel).
-- Enregistrer et suivre les trajets effectués avec le calcul automatique des émissions de CO₂.
-- Visualiser des indicateurs d'impact environnemental en temps réel via des graphiques et des statistiques.
+- Enregistrer et suivre les trajets effectués avec le calcul automatique des émissions de CO₂ selon les facteurs de l'ADEME.
+- Visualiser des indicateurs d'impact environnemental en temps réel via des statistiques et tableaux de bord réactifs.
 
 ---
 
@@ -26,18 +23,18 @@ rebei-yazid-ecotrack/
 ├── docker-compose.yml      # Orchestration Frontend, Backend et PostgreSQL
 ├── .env.example            # Gabarit des variables d'environnement
 ├── .dockerignore           # Exclusions de build Docker
-├── /frontend               # Application Angular (Standalone, Signals, Nginx multi-stage)
-├── /backend                # API REST NestJS / TypeScript + Swagger OpenAPI
-├── /docs                   # Spécifications et documentation d'architecture
-├── /rapport                # Rapport académique du projet
-└── /presentation           # Slides pour la soutenance
+├── /frontend               # Application Angular (Standalone, Signals, Dockerfile Nginx multi-étapes)
+├── /backend                # API REST NestJS / TypeScript + Swagger OpenAPI + Dockerfile
+├── /docs                   # Spécifications, maquettes et Kanban
+├── /rapport                # Rapport académique du projet (PDF)
+└── /presentation           # Support de présentation pour la soutenance
 ```
 
 ### Stack technique
-- **Frontend** : Angular (version 18/19), TypeScript, TailwindCSS / Angular Material, Signals, Reactive Forms.
-- **Backend API** : NestJS / Express avec TypeScript, TypeORM, Swagger OpenAPI.
+- **Frontend** : Angular (Standalone Components, Signals, Reactive Forms, HttpClient), TypeScript, CSS moderne.
+- **Backend API** : NestJS (Node.js / Express) avec TypeScript, TypeORM, ValidationPipe (`class-validator`), Swagger OpenAPI (`/swagger`).
 - **Base de données** : PostgreSQL 16.
-- **Conteneurisation** : Docker, Docker Compose, Nginx pour le serveur frontend.
+- **Conteneurisation** : Docker, Docker Compose, Nginx (build multi-étapes pour Angular).
 
 ---
 
@@ -49,10 +46,10 @@ rebei-yazid-ecotrack/
 
 ### Démarrage en une seule commande
 
-Depuis la racine du projet `rebei-yazid-ecotrack` :
+Depuis la racine du projet :
 
 ```bash
-# 1. Copier les variables d'environnement
+# 1. Optionnel : copier les variables d'environnement (des valeurs par défaut sont déjà prévues)
 cp .env.example .env
 
 # 2. Construire et démarrer tous les conteneurs
@@ -71,12 +68,14 @@ docker compose up --build
 
 ## 📖 4. Documentation API (Swagger UI)
 
-L'API est entièrement documentée selon le standard OpenAPI 3.0 via Swagger UI. Chaque point d'accès comporte une description, les paramètres attendus, les schémas de requête et les codes de réponse HTTP (200, 201, 400, 404).
+L'API est entièrement documentée selon le standard OpenAPI 3.0 via Swagger UI sur `/swagger`. Chaque point d'accès comporte une description, les paramètres attendus, les schémas de requête (DTO) et les codes de réponse HTTP (200, 201, 400, 401, 404).
 
 ### Aperçu de l'interface Swagger UI
+> *La capture d'écran `docs/swagger-ui-preview.png` sera générée et intégrée dès la finalisation des endpoints CRUD.*
+
 ![Swagger UI Documentation](docs/swagger-ui-preview.png)
 
-### Les 2 Entités principales (CRUD complet)
+### Entités principales (CRUD complet)
 
 #### 1. `Vehicles` (`/api/vehicles`)
 - `GET /api/vehicles` : Liste tous les véhicules avec options de filtrage (par statut, motorisation).
@@ -95,36 +94,47 @@ L'API est entièrement documentée selon le standard OpenAPI 3.0 via Swagger UI.
 
 ---
 
-## 🎯 5. Principes Angular mis en œuvre
+## 🎯 5. Principes Angular mis en œuvre (Feuille de route)
 
 ### Obligatoires
-- [x] **Composants réutilisables** : Architecture basée sur des composants autonomes (Standalone Components) avec communication `@Input()` et `@Output()`.
-- [x] **Directives et Pipes** :
-  - Nouvelles directives de flux de contrôle (`@if`, `@for`).
-  - **Pipe personnalisé** : `Co2FormatPipe` (affiche le CO₂ calculé avec unité `kg CO₂ eq` et coloration contextuelle selon le seuil écologique).
-- [x] **Services & Injection de Dépendances** :
-  - `VehicleService` : Appels HTTP et gestion des véhicules.
-  - `TripService` : Logique de trajets et consommations.
-  - `CarbonCalculatorService` : Algorithme de calcul d'équivalence carbone selon le type de moteur.
-- [x] **Routage** : Navigation complète avec passage de paramètres (`/vehicles/:id`, `/trips/new`).
-- [x] **Formulaires Réactifs & Validateurs** :
+- [ ] **Composants réutilisables** : Architecture basée sur des composants autonomes (Standalone Components) avec communication `@Input()` et `@Output()`.
+- [ ] **Directives et Pipes** :
+  - Directives de flux de contrôle (`@if`, `@for`).
+  - **Pipe personnalisé** : `Co2FormatPipe` (affiche le CO₂ calculé avec unité `kg CO₂ eq` et niveau d'impact écologique).
+- [ ] **Services & Injection de Dépendances** :
+  - `VehicleService` : Appels HTTP CRUD et gestion des véhicules.
+  - `TripService` : Appels HTTP CRUD et suivi des trajets.
+  - `CarbonCalculatorService` : Algorithme de calcul d'équivalence carbone selon le type de motorisation.
+- [ ] **Routage** : Navigation complète avec passage de paramètres (`/vehicles/:id`, `/trips/new`).
+- [ ] **Formulaires Réactifs & Validateurs** :
   - `ReactiveFormsModule` avec validation de formulaire.
-  - **Validateur personnalisé** : `coherentTripDatesValidator` (vérifie que la date du trajet est cohérente et interdit les dates futures).
-- [x] **HttpClient** : Consommation de l'API REST avec typage strict TypeScript.
-- [x] **Gestion d'état avec Signals** : Utilisation des `signal()`, `computed()` et `effect()` pour la mise à jour réactive des métriques d'impact carbone sans rafraîchir la page.
-- [x] **Tests unitaires** : Tests avec Jasmine/Karma (ou Jest) d'au moins un service (`CarbonCalculatorService`) et un composant (`VehicleCardComponent`).
+  - **Validateur personnalisé** : `coherentTripDatesValidator` (vérifie que la date du trajet est valide et interdit les dates futures).
+- [ ] **HttpClient** : Consommation de l'API REST (CRUD complet sur `Vehicle` et `Trip`) avec typage strict TypeScript.
+- [ ] **Gestion d'état avec Signals** : Utilisation de `signal()`, `computed()` et `effect()` pour la mise à jour réactive des métriques d'impact carbone.
+- [ ] **Tests unitaires** : Tests unitaires d'au moins un service (`CarbonCalculatorService`) et un composant (`VehicleCardComponent`).
 
 ### Bonus valorisés
-- [x] **Guards** : `AuthGuard` et `RoleGuard` (protection des routes réservées aux gestionnaires de flotte).
-- [x] **Interceptors** : `AuthInterceptor` (injection du Bearer Token) et `ErrorInterceptor` (gestion centralisée des erreurs HTTP avec notifications).
+- [ ] **Guards** : `AuthGuard` et `RoleGuard` (protection des routes réservées aux gestionnaires de flotte).
+- [ ] **Interceptors** : `AuthInterceptor` (injection du Bearer Token) et `ErrorInterceptor` (gestion centralisée des erreurs HTTP).
 
 ---
 
 ## 📊 6. Suivi de projet & Méthodologie
 
-Le suivi des développements est piloté via **GitHub Projects** selon la méthode Kanban :
+Le suivi des développements est piloté via **GitHub Projects** (`Suivi du projet - EcoTrack`) selon la méthode Kanban :
 - Colonnes : `📌 Backlog`, `📝 À faire`, `🔄 En cours`, `👀 En revue`, `✅ Terminé`.
-- Chaque fonctionnalité est développée sur une branche dédiée (`feature/nom-fonctionnalite`) et intégrée via une **Pull Request**.
+- Chaque fonctionnalité est développée sur une branche dédiée (`feature/nom-fonctionnalite`) et intégrée via des commits réguliers et une **Pull Request**.
+
+---
+
+## 📚 7. Sources externes & Références
+
+Conformément aux consignes académiques, voici les sources et documentations officielles utilisées pour la conception et le développement de ce projet :
+- **Angular Documentation officielle** : [https://angular.dev](https://angular.dev) (Standalone Components, Signals, Reactive Forms, HttpClient, Guards & Interceptors).
+- **NestJS & OpenAPI (Swagger) Documentation** : [https://docs.nestjs.com](https://docs.nestjs.com) / [https://docs.nestjs.com/openapi/introduction](https://docs.nestjs.com/openapi/introduction).
+- **TypeORM Documentation** : [https://typeorm.io](https://typeorm.io) (Modélisation des entités PostgreSQL et relations).
+- **Facteurs d'émission ADEME (Base Empreinte®)** : [https://base-empreinte.ademe.fr](https://base-empreinte.ademe.fr) (Facteurs moyens d'émissions de CO₂ par kilomètre selon la motorisation).
+- **Docker & Nginx Documentation** : [https://docs.docker.com](https://docs.docker.com) (Conteneurisation multi-étapes et Docker Compose).
 
 ---
 
