@@ -1,6 +1,7 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.service';
 import {
   CarbonCalculatorService,
   EmissionSeverity,
@@ -18,6 +19,7 @@ import { Co2FormatPipe } from '../../../shared/pipes/co2-format.pipe';
 })
 export class TripListComponent implements OnInit {
   readonly tripService = inject(TripService);
+  readonly authService = inject(AuthService);
   private readonly carbonCalculator = inject(CarbonCalculatorService);
 
   readonly actionError = signal<string | null>(null);
