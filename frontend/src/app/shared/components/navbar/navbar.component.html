@@ -1,0 +1,32 @@
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="brand" routerLink="/dashboard">
+      <span class="brand-icon">🌱</span>
+      <span class="brand-text">EcoTrack</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a routerLink="/dashboard" routerLinkActive="active">Tableau de bord</a>
+      <a routerLink="/vehicles" routerLinkActive="active">Flotte véhicules</a>
+      <a routerLink="/trips" routerLinkActive="active">Trajets CO₂</a>
+    </nav>
+
+    <div class="nav-actions">
+      @if (currentUserName) {
+        <span class="user-chip">
+          {{ currentUserName }}
+          @if (currentUserRole) {
+            <span class="role-pill">{{ currentUserRole }}</span>
+          }
+        </span>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="onLogout()">
+          Déconnexion
+        </button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active" class="btn btn-primary btn-sm">
+          Connexion
+        </a>
+      }
+    </div>
+  </div>
+</header>
