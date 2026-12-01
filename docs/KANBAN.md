@@ -60,56 +60,56 @@ Ce document contient l'ensemble des Issues (tâches) du projet GitHub Projects i
   - *État* : ✅ Terminé
   - *Label* : `backend`, `security`
 
-### Colonne : 📝 À faire
-
-- [ ] **[FRONTEND] Initialisation du projet Angular avec Standalone Components & Routing**
+- [x] **[FRONTEND] Initialisation du projet Angular avec Standalone Components & Routing**
   - *Responsable* : Yazid Rebei
   - *Description* : Mise en place de la navigation avec paramètres (`/dashboard`, `/vehicles`, `/vehicles/:id`, `/trips`, `/trips/new`, `/login`).
   - *Date limite* : Semaine 6
-  - *État* : 📝 À faire
+  - *État* : ✅ Terminé
   - *Label* : `frontend`
 
-- [ ] **[FRONTEND] Services HTTP & gestion d'état réactive avec Signals**
+- [x] **[FRONTEND] Services HTTP & gestion d'état réactive avec Signals**
   - *Responsable* : Yazid Rebei
-  - *Description* : Création de `VehicleService`, `TripService`, `CarbonCalculatorService`, utilisation de `signal()`, `computed()` et `effect()` pour les indicateurs d'impact carbone.
+  - *Description* : Création de `VehicleService`, `TripService`, `CarbonCalculatorService`, utilisation de `signal()`, `computed()` et `toSignal()` pour les indicateurs d'impact carbone.
   - *Date limite* : Semaine 7
-  - *État* : 📝 À faire
+  - *État* : ✅ Terminé
   - *Label* : `frontend`, `signals`
 
-- [ ] **[FRONTEND] Composants réutilisables (`@Input` / `@Output`) & Pipe personnalisé `Co2FormatPipe`**
+- [x] **[FRONTEND] Composants réutilisables (`@Input` / `@Output`) & Pipe personnalisé `Co2FormatPipe`**
   - *Responsable* : Yazid Rebei
-  - *Description* : Composants `VehicleCardComponent` et filtres avec `@if` / `@for`, et pipe `Co2FormatPipe` pour formater les émissions en `kg CO₂ eq`.
+  - *Description* : Composants `VehicleCardComponent`, `StatCardComponent`, `FuelBadgeComponent`, filtres avec `@if` / `@for`, et pipe `Co2FormatPipe` pour formater les émissions en `kg CO₂ eq`.
   - *Date limite* : Semaine 8
-  - *État* : 📝 À faire
+  - *État* : ✅ Terminé
   - *Label* : `frontend`
 
-- [ ] **[FRONTEND] Formulaires réactifs & Validateur personnalisé**
+- [x] **[FRONTEND] Formulaires réactifs & Validateur personnalisé**
   - *Responsable* : Yazid Rebei
   - *Description* : Formulaires réactifs de création/édition de véhicule et de trajet avec validation stricte et validateur personnalisé `coherentTripDatesValidator`.
   - *Date limite* : Semaine 9
-  - *État* : 📝 À faire
+  - *État* : ✅ Terminé
   - *Label* : `frontend`, `forms`
 
-- [ ] **[FRONTEND] Bonus : Guards (`AuthGuard`, `RoleGuard`) & Interceptors (`AuthInterceptor`, `ErrorInterceptor`)**
+- [x] **[FRONTEND] Bonus : Guards (`authGuard`, `roleGuard`) & Interceptors (`authInterceptor`, `errorInterceptor`)**
   - *Responsable* : Yazid Rebei
   - *Description* : Protection des routes de gestion de flotte et injection automatique du Bearer Token avec gestion centralisée des erreurs HTTP.
   - *Date limite* : Semaine 10
-  - *État* : 📝 À faire
+  - *État* : ✅ Terminé
   - *Label* : `bonus`, `security`
 
-- [ ] **[TESTS] Rédaction des tests unitaires Frontend et Backend**
+- [x] **[TESTS] Rédaction des tests unitaires Frontend et Backend**
   - *Responsable* : Yazid Rebei
-  - *Description* : Tests unitaires d'au moins un service (`CarbonCalculatorService`) et d'un composant (`VehicleCardComponent`).
+  - *Description* : Tests unitaires de `CarbonCalculatorService`, `VehicleCardComponent`, `Co2FormatPipe`, `coherentTripDatesValidator` (Vitest) et des services NestJS (Jest).
   - *Date limite* : Semaine 11
-  - *État* : 📝 À faire
+  - *État* : ✅ Terminé
   - *Label* : `testing`
 
-- [ ] **[DOCKER] Configuration des Dockerfiles multi-étapes et du `docker-compose.yml`**
+- [x] **[DOCKER] Configuration des Dockerfiles multi-étapes et du `docker-compose.yml`**
   - *Responsable* : Yazid Rebei
   - *Description* : Build multi-étapes Node + Nginx pour le frontend Angular, Dockerfile pour l'API NestJS, orchestration avec PostgreSQL et vérification via `docker compose up --build`.
   - *Date limite* : Semaine 11
-  - *État* : 📝 À faire
+  - *État* : ✅ Terminé
   - *Label* : `devops`, `docker`
+
+### Colonne : 📝 À faire
 
 - [ ] **[LIVRABLE] Rédaction du rapport final (PDF), support de présentation et préparation soutenance**
   - *Responsable* : Yazid Rebei
