@@ -9,13 +9,143 @@
         }
       </h1>
       <p class="page-subtitle">
-        Saisie des kilomètres et calcul automatique de l’empreinte carbone.
+        Saisie des kilomètres avec calcul automatique de l’empreinte carbone ADEME.
       </p>
     </div>
-    <a routerLink="/trips" class="btn btn-secondary">Annuler</a>
+    <a routerLink="/trips" class="btn btn-secondary">Retour aux trajets</a>
   </div>
 
-  <div class="card">
-    <p>Le formulaire réactif avec le validateur coherentTripDatesValidator sera intégré ici.</p>
+  <div class="trip-layout">
+    <form class="card trip-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+      @if (errorMessage()) {
+        <div class="alert-error">{{ errorMessage() }}</div>
+      }
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="vehicleId">Véhicule utilisé *</label>
+          <select id="vehicleId" formControlName="vehicleId">
+            <option [ngValue]="0" disabled>Sélectionner un véhicule</option>
+            @for (vehicle of vehicleService.vehicles(); track vehicle.id) {
+              <option [ngValue]="vehicle.id">
+                {{ vehicle.brand }} {{ vehicle.model }} ({{ vehicle.registrationNumber }} – {{ vehicle.fuelType }})
+              </option>
+            }
+          </select>
+          @if (form.controls.vehicleId.touched && form.controls.vehicleId.invalid) {
+            <span class="field-error">Veuillez sélectionner un véhicule.</span>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="driverName">Nom du conducteur *</label>
+          <input
+            id="driverName"
+            type="text"
+            formControlName="driverName"
+            placeholder="Ex: Karim Benali"
+          />
+          @if (form.controls.driverName.touched && form.controls.driverName.invalid) {
+            <span class="field-error">Le nom du conducteur est requis.</span>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="departureLocation">Lieu de départ *</label>
+          <input
+            id="departureLocation"
+            type="text"
+            formControlName="departureLocation"
+            placeholder="Ex: Tunis Centre"
+          />
+          @if (form.controls.departureLocation.touched && form.controls.departureLocation.invalid) {
+            <span class="field-error">Le lieu de départ est requis.</span>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="destinationLocation">Lieu d’arrivée *</label>
+          <input
+            id="destinationLocation"
+            type="text"
+            formControlName="destinationLocation"
+            placeholder="Ex: Sousse Technopole"
+          />
+          @if (form.controls.destinationLocation.touched && form.controls.destinationLocation.invalid) {
+            <span class="field-error">Le lieu d’arrivée est requis.</span>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="distanceKm">Distance (km) *</label>
+          <input id="distanceKm" type="number" step="0.1" formControlName="distanceKm" />
+          @if (form.controls.distanceKm.touched && form.controls.distanceKm.invalid) {
+            <span class="field-error">Distance valide requise (0.1 à 20 000 km).</span>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="tripDate">Date du trajet *</label>
+          <input id="tripDate" type="date" formControlName="tripDate" />
+          @if (form.controls.tripDate.touched && form.controls.tripDate.errors) {
+            @if (form.controls.tripDate.errors['futureTripDate']) {
+              <span class="field-error">La date du trajet ne peut pas être dans le futur.</span>
+            } @else if (form.controls.tripDate.errors['incoherentTripDate']) {
+              <span class="field-error">La date doit être postérieure à l’année 2000.</span>
+            } @else {
+              <span class="field-error">Date de trajet invalide ou manquante.</span>
+            }
+          }
+        </div>
+
+        <div class="form-field full-width">
+          <label for="purpose">Motif du déplacement *</label>
+          <input
+            id="purpose"
+            type="text"
+            formControlName="purpose"
+            placeholder="Ex: Visite client / Intervention technique"
+          />
+          @if (form.controls.purpose.touched && form.controls.purpose.invalid) {
+            <span class="field-error">Le motif du trajet est obligatoire.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/trips" class="btn btn-secondary">Annuler</a>
+        <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+          @if (submitting()) {
+            Enregistrement...
+          } @else if (tripId()) {
+            Mettre à jour
+          } @else {
+            Enregistrer le trajet
+          }
+        </button>
+      </div>
+    </form>
+
+    <aside class="card preview-card">
+      <h2>Estimation CO₂ en direct</h2>
+      @if (selectedVehicle()) {
+        <p class="preview-vehicle">
+          {{ selectedVehicle()!.brand }} {{ selectedVehicle()!.model }}
+          ({{ selectedVehicle()!.fuelType }})
+        </p>
+        <div class="preview-metric">
+          <span>Émission estimée</span>
+          <strong>{{ estimatedEmissionKg() | co2Format }}</strong>
+        </div>
+        <div class="preview-metric eco-saving">
+          <span>Économie vs Diesel</span>
+          <strong>-{{ estimatedSavingsKg() | co2Format }}</strong>
+        </div>
+      } @else {
+        <p class="preview-empty">
+          Sélectionnez un véhicule pour afficher l’estimation ADEME en temps réel.
+        </p>
+      }
+    </aside>
   </div>
 </section>

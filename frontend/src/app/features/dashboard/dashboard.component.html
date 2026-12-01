@@ -6,10 +6,86 @@
         Suivi global de la flotte et de l’empreinte carbone en temps réel.
       </p>
     </div>
-    <a routerLink="/trips/new" class="btn btn-primary">+ Enregistrer un trajet</a>
+    <div class="header-actions">
+      <a routerLink="/vehicles" class="btn btn-secondary">Voir la flotte</a>
+      <a routerLink="/trips/new" class="btn btn-primary">+ Enregistrer un trajet</a>
+    </div>
   </div>
 
-  <div class="card">
-    <p>Les indicateurs de consommation et de CO₂ seront affichés ici après connexion aux services.</p>
-  </div>
+  @if (tripService.error()) {
+    <div class="alert-error">{{ tripService.error() }}</div>
+  }
+
+  @if (tripService.summary(); as summary) {
+    <div class="kpi-grid">
+      <app-stat-card
+        label="Flotte totale"
+        [value]="summary.totalVehicles + ' véhicules'"
+        [hint]="summary.availableVehicles + ' disponible(s)'"
+      ></app-stat-card>
+
+      <app-stat-card
+        label="Distance parcourue"
+        [value]="(summary.totalDistanceKm | number: '1.0-1') + ' km'"
+        [hint]="summary.totalTrips + ' trajet(s) enregistré(s)'"
+      ></app-stat-card>
+
+      <app-stat-card
+        label="Émissions réelles"
+        [value]="summary.totalCarbonEmissionKg | co2Format"
+        [hint]="'Moyenne : ' + summary.averageEmissionPerKm + ' kg/km'"
+        variant="warning"
+      ></app-stat-card>
+
+      <app-stat-card
+        label="CO₂ économisé vs Diesel"
+        [value]="'-' + (summary.carbonSavedKg | co2Format)"
+        [hint]="summary.carbonSavingsPercent + '% de réduction'"
+        variant="eco"
+      ></app-stat-card>
+    </div>
+
+    <div class="dashboard-grid">
+      <section class="card">
+        <h2>Répartition par motorisation</h2>
+        <div class="breakdown-list">
+          @for (item of summary.breakdownByFuelType; track item.fuelType) {
+            <div class="breakdown-row">
+              <div class="breakdown-head">
+                <app-fuel-badge [fuelType]="item.fuelType"></app-fuel-badge>
+                <span>{{ item.vehicleCount }} véhicule(s) · {{ item.tripCount }} trajet(s)</span>
+              </div>
+              <div class="breakdown-metrics">
+                <span>{{ item.distanceKm | number: '1.0-1' }} km</span>
+                <strong>{{ item.carbonEmissionKg | co2Format }}</strong>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Derniers trajets</h2>
+        @if (recentTrips().length === 0) {
+          <p class="empty-text">Aucun trajet enregistré.</p>
+        } @else {
+          <div class="recent-list">
+            @for (trip of recentTrips(); track trip.id) {
+              <div class="recent-item">
+                <div>
+                  <strong>{{ trip.departureLocation }} → {{ trip.destinationLocation }}</strong>
+                  <div class="recent-meta">
+                    {{ trip.driverName }} · {{ trip.tripDate | date: 'dd/MM/yyyy' }}
+                  </div>
+                </div>
+                <span class="recent-co2">{{ trip.carbonEmissionKg | co2Format }}</span>
+              </div>
+            }
+          </div>
+        }
+      </section>
+    </div>
+  } @else {
+    <div class="card empty-text">Chargement des indicateurs RSE...</div>
+  }
 </section>

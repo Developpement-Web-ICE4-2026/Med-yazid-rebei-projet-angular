@@ -69,7 +69,7 @@
                   <td>{{ trip.departureLocation }} → {{ trip.destinationLocation }}</td>
                   <td>{{ trip.distanceKm | number: '1.0-1' }} km</td>
                   <td>
-                    <strong>{{ trip.carbonEmissionKg | number: '1.2-2' }} kg CO₂ eq</strong>
+                    <strong>{{ trip.carbonEmissionKg | co2Format }}</strong>
                   </td>
                 </tr>
               }

@@ -6,11 +6,12 @@ import { Trip } from '../../../core/models/trip.model';
 import { Vehicle } from '../../../core/models/vehicle.model';
 import { VehicleService } from '../../../core/services/vehicle.service';
 import { FuelBadgeComponent } from '../../../shared/components/fuel-badge/fuel-badge.component';
+import { Co2FormatPipe } from '../../../shared/pipes/co2-format.pipe';
 
 @Component({
   selector: 'app-vehicle-detail',
   standalone: true,
-  imports: [RouterLink, DatePipe, DecimalPipe, FuelBadgeComponent],
+  imports: [RouterLink, DatePipe, DecimalPipe, FuelBadgeComponent, Co2FormatPipe],
   templateUrl: './vehicle-detail.component.html',
   styleUrl: './vehicle-detail.component.css',
 })
