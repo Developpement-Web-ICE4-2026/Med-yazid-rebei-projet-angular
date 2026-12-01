@@ -1,0 +1,28 @@
+.fuel-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.fuel-electric {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.fuel-hybrid {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.fuel-gasoline {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.fuel-diesel {
+  background-color: #fee2e2;
+  color: #991b1b;
+}

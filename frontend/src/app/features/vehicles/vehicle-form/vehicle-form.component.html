@@ -13,7 +13,93 @@
     <a routerLink="/vehicles" class="btn btn-secondary">Annuler</a>
   </div>
 
-  <div class="card">
-    <p>Le formulaire réactif de création/édition de véhicule sera intégré ici.</p>
-  </div>
+  <form class="card vehicle-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    @if (errorMessage()) {
+      <div class="alert-error">{{ errorMessage() }}</div>
+    }
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="registrationNumber">Immatriculation *</label>
+        <input
+          id="registrationNumber"
+          type="text"
+          formControlName="registrationNumber"
+          placeholder="Ex: TN-123-ECO"
+        />
+        @if (form.controls.registrationNumber.touched && form.controls.registrationNumber.invalid) {
+          <span class="field-error">Immatriculation requise (4 à 30 caractères).</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="manufacturingYear">Année de fabrication *</label>
+        <input
+          id="manufacturingYear"
+          type="number"
+          formControlName="manufacturingYear"
+        />
+        @if (form.controls.manufacturingYear.touched && form.controls.manufacturingYear.invalid) {
+          <span class="field-error">Année comprise entre 1990 et 2030 requise.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="brand">Marque *</label>
+        <input
+          id="brand"
+          type="text"
+          formControlName="brand"
+          placeholder="Ex: Tesla"
+        />
+        @if (form.controls.brand.touched && form.controls.brand.invalid) {
+          <span class="field-error">La marque est obligatoire.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="model">Modèle *</label>
+        <input
+          id="model"
+          type="text"
+          formControlName="model"
+          placeholder="Ex: Model 3"
+        />
+        @if (form.controls.model.touched && form.controls.model.invalid) {
+          <span class="field-error">Le modèle est obligatoire.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="fuelType">Motorisation *</label>
+        <select id="fuelType" formControlName="fuelType">
+          @for (fuel of fuelTypes; track fuel.value) {
+            <option [value]="fuel.value">{{ fuel.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="status">Statut *</label>
+        <select id="status" formControlName="status">
+          @for (st of statuses; track st.value) {
+            <option [value]="st.value">{{ st.label }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a routerLink="/vehicles" class="btn btn-secondary">Annuler</a>
+      <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+        @if (submitting()) {
+          Enregistrement...
+        } @else if (vehicleId()) {
+          Mettre à jour
+        } @else {
+          Créer le véhicule
+        }
+      </button>
+    </div>
+  </form>
 </section>

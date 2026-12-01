@@ -3,13 +3,75 @@
     <div>
       <h1 class="page-title">Flotte de véhicules</h1>
       <p class="page-subtitle">
-        Inventaire des véhicules électriques, hybrides, essence et diesel.
+        {{ vehicleService.totalCount() }} véhicule(s) enregistré(s) ·
+        {{ vehicleService.availableCount() }} disponible(s) ·
+        {{ vehicleService.electricCount() }} électrique(s)
       </p>
     </div>
     <a routerLink="/vehicles/new" class="btn btn-primary">+ Ajouter un véhicule</a>
   </div>
 
-  <div class="card">
-    <p>La liste filtrable des véhicules (VehicleCardComponent & Signals) sera intégrée ici.</p>
+  <div class="card filters-bar">
+    <div class="filter-group">
+      <label for="fuelFilter">Motorisation</label>
+      <select
+        id="fuelFilter"
+        [value]="vehicleService.selectedFuelFilter()"
+        (change)="onFuelFilterChange($event)"
+      >
+        @for (option of fuelOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="statusFilter">Statut</label>
+      <select
+        id="statusFilter"
+        [value]="vehicleService.selectedStatusFilter()"
+        (change)="onStatusFilterChange($event)"
+      >
+        @for (option of statusOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="vehicleService.resetFilters()"
+    >
+      Réinitialiser
+    </button>
   </div>
+
+  @if (vehicleService.error() || actionError()) {
+    <div class="alert-error">
+      {{ actionError() || vehicleService.error() }}
+    </div>
+  }
+
+  @if (vehicleService.loading()) {
+    <div class="card empty-state">Chargement de la flotte en cours...</div>
+  } @else {
+    @if (vehicleService.filteredVehicles().length === 0) {
+      <div class="card empty-state">
+        Aucun véhicule ne correspond aux filtres sélectionnés.
+      </div>
+    } @else {
+      <div class="vehicles-grid">
+        @for (vehicle of vehicleService.filteredVehicles(); track vehicle.id) {
+          <app-vehicle-card
+            [vehicle]="vehicle"
+            [canManage]="true"
+            (viewDetails)="onViewDetails($event)"
+            (edit)="onEdit($event)"
+            (remove)="onRemove($event)"
+          ></app-vehicle-card>
+        }
+      </div>
+    }
+  }
 </section>
