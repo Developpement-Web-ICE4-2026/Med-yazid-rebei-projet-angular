@@ -1,0 +1,21 @@
+<section class="page-container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">
+        @if (tripId()) {
+          Modifier le trajet #{{ tripId() }}
+        } @else {
+          Enregistrer un trajet
+        }
+      </h1>
+      <p class="page-subtitle">
+        Saisie des kilomètres et calcul automatique de l’empreinte carbone.
+      </p>
+    </div>
+    <a routerLink="/trips" class="btn btn-secondary">Annuler</a>
+  </div>
+
+  <div class="card">
+    <p>Le formulaire réactif avec le validateur coherentTripDatesValidator sera intégré ici.</p>
+  </div>
+</section>

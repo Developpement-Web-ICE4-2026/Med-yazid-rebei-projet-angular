@@ -1,0 +1,19 @@
+<section class="page-container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">
+        @if (vehicleId()) {
+          Modifier le véhicule #{{ vehicleId() }}
+        } @else {
+          Ajouter un véhicule
+        }
+      </h1>
+      <p class="page-subtitle">Formulaire réactif de gestion de la flotte.</p>
+    </div>
+    <a routerLink="/vehicles" class="btn btn-secondary">Annuler</a>
+  </div>
+
+  <div class="card">
+    <p>Le formulaire réactif de création/édition de véhicule sera intégré ici.</p>
+  </div>
+</section>
