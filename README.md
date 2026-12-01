@@ -94,28 +94,28 @@ L'API est entièrement documentée selon le standard OpenAPI 3.0 via Swagger UI 
 
 ---
 
-## 🎯 5. Principes Angular mis en œuvre (Feuille de route)
+## 🎯 5. Principes Angular mis en œuvre
 
 ### Obligatoires
-- [ ] **Composants réutilisables** : Architecture basée sur des composants autonomes (Standalone Components) avec communication `@Input()` et `@Output()`.
-- [ ] **Directives et Pipes** :
+- [x] **Composants réutilisables** : Architecture basée sur des composants autonomes (Standalone Components) avec communication `@Input()` et `@Output()` (`VehicleCardComponent`, `StatCardComponent`, `FuelBadgeComponent`, `NavbarComponent`).
+- [x] **Directives et Pipes** :
   - Directives de flux de contrôle (`@if`, `@for`).
-  - **Pipe personnalisé** : `Co2FormatPipe` (affiche le CO₂ calculé avec unité `kg CO₂ eq` et niveau d'impact écologique).
-- [ ] **Services & Injection de Dépendances** :
-  - `VehicleService` : Appels HTTP CRUD et gestion des véhicules.
-  - `TripService` : Appels HTTP CRUD et suivi des trajets.
-  - `CarbonCalculatorService` : Algorithme de calcul d'équivalence carbone selon le type de motorisation.
-- [ ] **Routage** : Navigation complète avec passage de paramètres (`/vehicles/:id`, `/trips/new`).
-- [ ] **Formulaires Réactifs & Validateurs** :
-  - `ReactiveFormsModule` avec validation de formulaire.
-  - **Validateur personnalisé** : `coherentTripDatesValidator` (vérifie que la date du trajet est valide et interdit les dates futures).
-- [ ] **HttpClient** : Consommation de l'API REST (CRUD complet sur `Vehicle` et `Trip`) avec typage strict TypeScript.
-- [ ] **Gestion d'état avec Signals** : Utilisation de `signal()`, `computed()` et `effect()` pour la mise à jour réactive des métriques d'impact carbone.
-- [ ] **Tests unitaires** : Tests unitaires d'au moins un service (`CarbonCalculatorService`) et un composant (`VehicleCardComponent`).
+  - **Pipe personnalisé** : `Co2FormatPipe` (affiche le CO₂ calculé avec unité `kg CO₂ eq`).
+- [x] **Services & Injection de Dépendances** :
+  - `VehicleService` : Appels HTTP CRUD et gestion de la flotte.
+  - `TripService` : Appels HTTP CRUD, suivi des trajets et statistiques RSE.
+  - `CarbonCalculatorService` : Calcul d'équivalence carbone selon les facteurs ADEME.
+- [x] **Routage** : Navigation complète avec passage de paramètres (`/vehicles/:id`, `/vehicles/:id/edit`, `/trips/new`, `/trips/:id/edit`).
+- [x] **Formulaires Réactifs & Validateurs** :
+  - `ReactiveFormsModule` avec validation stricte (`VehicleFormComponent`, `TripFormComponent`, `LoginComponent`).
+  - **Validateur personnalisé** : `coherentTripDatesValidator` (vérifie la cohérence de la date et interdit les dates futures).
+- [x] **HttpClient** : Consommation de l'API REST (CRUD complet sur `Vehicle` et `Trip`) avec typage strict TypeScript.
+- [x] **Gestion d'état avec Signals** : Utilisation de `signal()`, `computed()` et `toSignal()` pour le filtrage et la mise à jour réactive des métriques d'impact carbone.
+- [x] **Tests unitaires** : Tests unitaires avec Vitest (Frontend : `CarbonCalculatorService`, `VehicleCardComponent`, `Co2FormatPipe`, `coherentTripDatesValidator`) et Jest (Backend : `VehiclesService`, `TripsService`, `AppController`).
 
 ### Bonus valorisés
-- [ ] **Guards** : `AuthGuard` et `RoleGuard` (protection des routes réservées aux gestionnaires de flotte).
-- [ ] **Interceptors** : `AuthInterceptor` (injection du Bearer Token) et `ErrorInterceptor` (gestion centralisée des erreurs HTTP).
+- [x] **Guards** : `authGuard` et `roleGuard` (protection des routes réservées aux gestionnaires de flotte et conducteurs).
+- [x] **Interceptors** : `authInterceptor` (injection du Bearer Token) et `errorInterceptor` (gestion centralisée des erreurs HTTP avec notifications).
 
 ---
 
